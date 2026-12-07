@@ -62,6 +62,7 @@ let pending: { side: 'buy' | 'sell'; asset: string; t: number } | null = null;
 let heldAsset: string | null = null;
 let entryCount = 0; // asset candle count when the trend buy was decided
 let peakClose = 0;
+let forceExit = false; // a rejected trend sell is retried until it fills
 
 function stateFor(asset: string): AssetState {
   let s = assets.get(asset);
@@ -104,7 +105,10 @@ function settlePending(asset: string, t: number): void {
     if (phase === 'qualify-sell' && pending.side === 'buy') phase = 'qualify-buy';
     else if (phase === 'watch' && pending.side === 'sell') phase = 'qualify-sell';
     else if (phase === 'trend' && pending.side === 'buy') phase = 'watch';
-    else if (phase === 'done' && pending.side === 'sell') phase = 'trend';
+    else if (phase === 'done' && pending.side === 'sell') {
+      phase = 'trend';
+      forceExit = true;
+    }
   }
   pending = null;
 }
@@ -162,11 +166,13 @@ function decide(line: string): Action {
     if (asset !== heldAsset) return HOLD;
     if (closeNum > peakClose) peakClose = closeNum;
     const exit =
+      forceExit ||
       closeNum < peakClose * (1 - TRAIL_STOP) ||
       s.emaFast < s.emaSlow ||
       s.count - entryCount >= MAX_HOLD;
     if (!exit) return HOLD;
     phase = 'done';
+    forceExit = false;
     pending = { side: 'sell', asset, t: t as number };
     return { action: 'sell', pct: 100 };
   }

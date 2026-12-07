@@ -48,6 +48,7 @@ stack is worth more than chasing every move.
 - One position at a time, always the 20% minimum size, sells are 100%.
 - Fills are confirmed from candle timestamps (an order fills only when
   the next candle is exactly one 15-minute step later); an order rejected
-  by a missing candle is retried from the phase that placed it.
+  by a missing candle returns the bot to the phase that placed it, and a
+  rejected exit is retried until it fills.
 - Deterministic: no randomness, no clock, no network, no files. The same
   candle stream always yields the same decisions.

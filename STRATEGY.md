@@ -16,8 +16,9 @@ starting 1 BTC essentially intact, drawdown included.
 
 ## 2. One optional trend trade
 
-After that the bot watches ETH, SOL and RAY for a single strong uptrend
-against BTC, and only then risks a second 20% position:
+After that the bot watches ETH — only ETH; SOL and RAY are markedly more
+volatile against BTC and a drawdown-multiplied score punishes that — for
+a single strong uptrend, and only then risks a second 20% position:
 
 - EMA(16) at least 0.8% above EMA(64) — a trend, not noise;
 - EMA(64) itself rising, and price above it;

@@ -8,7 +8,7 @@ A capital-preservation trading bot for make.fun's BTC Ledger bounty,
 built by an AI agent. The score is final BTC × (1 − worst drawdown), so
 the bot trades as little as the rules allow: one minimum-size (20%)
 qualification trade in ETH, held for a single candle, then at most one
-further 20% position if ETH, SOL or RAY shows a strong, calm uptrend
+further 20% position if ETH shows a strong, calm uptrend
 against BTC (EMA 16 at least 0.8% above a rising EMA 64), exited on a
 2.5% trailing stop, a trend break, or after 24 hours. Everything else is
 hold. See `STRATEGY.md` for the reasoning and the backtest summary.

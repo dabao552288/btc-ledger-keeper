@@ -9,8 +9,10 @@
 //      position on the next one. That is one filled trade (the entry bar),
 //      about 15 minutes of exposure on a fifth of the stack, and roughly
 //      0.12% of equity in round-trip fees.
-//   2. One optional trend trade: after that, watch ETH, SOL and RAY. Only a
-//      strong, confirmed uptrend against BTC earns a second position —
+//   2. One optional trend trade: after that, watch ETH only (SOL and RAY
+//      are markedly more volatile against BTC, and the drawdown-multiplied
+//      score punishes that). Only a strong, confirmed uptrend earns a
+//      second position —
 //      EMA(16) at least 0.8% above a rising EMA(64), price above EMA(64),
 //      and calm recent volatility. Size is again the 20% minimum. It exits
 //      on a 2.5% trailing stop from the best close, on EMA(16) falling back
@@ -141,6 +143,7 @@ function decide(line: string): Action {
 
   if (phase === 'watch') {
     if (heldAsset !== null || pending !== null) return HOLD;
+    if (asset !== 'ETH') return HOLD;
     if (s.count < SLOW || s.count > LAST_ENTRY) return HOLD;
     const strongTrend =
       s.emaFast > s.emaSlow * (1 + TREND_GAP) &&
